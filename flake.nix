@@ -10,32 +10,29 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
-    # sops-nix = {
-    #   url = "github:Mic92/sops-nix";
-    #   inputs.nixpkgs.follows = "nixpkgs-stable";
-    # };
-    # icomidal = {
-    #   url = "git+https://deemz.org/git/joeri/icomidal";
-    #   inputs.nixpkgs.follows = "nixpkgs-stable";
-    # };
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions/fd5c5549692ff4d2dbee1ab7eea19adc2f97baeb";
+      # inputs.nixpkgs.follows = "nixpkgs-stable"; # breaks things
+    };
+
     secrets = {
       url = "git+ssh://forgejo@deemz.org/joeri/nixos-secrets";
     };
   };
 
-  outputs = { self, nixpkgs-stable, nixos-hardware, secrets }:
+  outputs = { self, nixpkgs-stable, nixos-hardware, secrets, nix-vscode-extensions }:
     let 
       system = "x86_64-linux";
     in {
       nixosConfigurations = {
         x230 = nixpkgs-stable.lib.nixosSystem {
-          specialArgs = { inherit system; };
+          specialArgs = { inherit system; inherit nix-vscode-extensions; };
           modules = [
             ./machines/x230/configuration.nix
           ];
         };
         x13 = nixpkgs-stable.lib.nixosSystem {
-          specialArgs = { inherit system; };
+          specialArgs = { inherit system; inherit nix-vscode-extensions; };
           modules = [
             nixos-hardware.nixosModules.lenovo-thinkpad-x13-amd
             ./machines/x13/configuration.nix
@@ -65,7 +62,7 @@
         };
         msdl = nixpkgs-stable.lib.nixosSystem {
           specialArgs = {
-            inherit system;
+            inherit system; inherit nix-vscode-extensions; 
           };
           modules = [
             ./machines/msdl/configuration.nix
