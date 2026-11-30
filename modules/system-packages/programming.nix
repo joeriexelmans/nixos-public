@@ -7,7 +7,7 @@
   environment.systemPackages = with pkgs; [
     git
 
-    vscode
+    vscode.fhs # <-- this is the 'dirty' version that allows installing extensions from marketplace
 
     # sublime4
     sublime-merge
