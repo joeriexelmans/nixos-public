@@ -1,12 +1,4 @@
 { config, pkgs, nix-vscode-extensions, ... }:
-# let
-#   myVsCode = (pkgs.vscode-with-extensions.override {
-#     vscodeExtensions = [
-#       pkgs.vscode-extensions.jnoortheen.nix-ide
-#       pkgs.vscode-marketplace-release.ast-grep.ast-grep-vscode
-#     ];
-#   });
-# in
 let
   exts = nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace-release;
 

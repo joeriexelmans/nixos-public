@@ -15,6 +15,17 @@
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.config.allowUnfree = true;
 
+  swapDevices = [
+    { device = "/dev/disk/by-uuid/5e478f54-2af9-4f9c-add5-49920def30cb"; }
+  ];
+  boot.zswap = {
+    enable = true;
+    maxPoolPercent = 25;
+    shrinkerEnabled = true;
+    compressor = "zstd";
+    acceptThresholdPercent = 90;
+  };
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true; 
   boot.loader.efi.canTouchEfiVariables = true;
